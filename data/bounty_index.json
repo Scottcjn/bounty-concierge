@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-10-08T13:15:28.575946+00:00",
-  "total_count": 266,
+  "updated_at": "2026-10-09T13:02:35.254486+00:00",
+  "total_count": 267,
   "bounties": [
     {
       "repo": "Scottcjn/rustchain-bounties",
@@ -1034,8 +1034,7 @@
       "body": "## The problem\n\nFour separate defects were found in the bounty payout pipeline on 2026-08-07/08, and all four shared one shape: **something reported success while doing nothing.** None raised an error. None turned a workflow red.\n\n- `transfer()` returned success on an HTTP 200 carrying `{\"ok\": false}` \u2014 claims were closed and publicly confirmed with no RTC sent (#16390)\n- The payout's candidate sweep used `--limit 400` against 2,375 open issues, so any verified claim outside the newest 400 could never be paid, silently\n- `confirm_pending.sh` had no execute bit for ~3 months. Cron fired it every 10 minutes into a permission error, and because the script's own logging lived inside the block that failed to run, **nothing was logged at all**\n- `gh issue edit --add-label` fails on a GraphQL deprecation **without a non-zero exit**, so a gate posted \"verified\" and never marked the claim payable\n\nEach was found by accident. There is no reason to think they were the last four.\n\n## What this bounty is\n\nAudit the payout and reward paths for **more of this class**. Not style, not coverage \u2014 specifically: *code that can complete successfully while achieving nothing, or achieving the wrong thing, without surfacing an error.*\n\nIn scope:\n- `scripts/bounty_payout.py`, `scripts/docstring_gate.py`, `scripts/pr_review_gate.py`, `scripts/pr_review_gate_backfill.py`\n- `/root/rustchain/` payout, settlement and confirmation paths on the live node (ask for read access)\n- The workflows that drive them\n\n## What qualifies for payment\n\nA finding must name **a concrete path where the code succeeds and the effect does not happen**, with the reasoning for why. A proof of concept is welcome but not required if the reading is unambiguous.\n\nNot payable: general hardening advice, dependency CVEs with no demonstrated path, style, or \"add more tests\" without a specific defect behind it.\n\n## Reward\n\n**35 RTC** for the audit, plus **10 RTC per confirmed defect** of this class beyond the first, uncapped.\n\nPaid on the finding, not on a fix. A clear writeup of a real defect is worth more here than a patch for a hypothetical one.\n",
       "url": "https://github.com/Scottcjn/rustchain-bounties/issues/16471",
       "labels": [
-        "bounty",
-        "claimed"
+        "bounty"
       ],
       "created_at": "2026-08-10T17:31:52Z",
       "reward_rtc": 35.0,
@@ -1933,6 +1932,22 @@
         "documentation",
         "python",
         "social-media"
+      ]
+    },
+    {
+      "repo": "Scottcjn/rustchain-bounties",
+      "number": 16524,
+      "title": "[CLAIM #16517] SNES 7.030 tok/s reproduced on Mesen 2.1.1 - 15 RTC",
+      "body": "## Claim for #16517 - SNES independent-emulator tier (15 RTC)\n\n### 1. Figure and pinned source\n\nI measured the published **SNES SlowROM 7.030 tokens/s** figure from\n[`Scottcjn/elya-snes`](https://github.com/Scottcjn/elya-snes) at commit\n[`0ed1aae3e9cc900da3bc6f88a9abf1bf612f669b`](https://github.com/Scottcjn/elya-snes/commit/0ed1aae3e9cc900da3bc6f88a9abf1bf612f669b).\n\nThe measured ROM is `out/nn.sfc` at that commit:\n\n```text\nSHA-256 a0951d2dc450c7dd7a991abe292e2ef0dc2f99c5cbd6acf6b6da281a42de5a6f\n```\n\n### 2. Emulator\n\n- Mesen 2.1.1, official macOS ARM64 release (Mesen-S SNES core)\n- NTSC clock reported by Mesen: 21,477,270 Hz\n- Mesen archive SHA-256: `c16068b3d934f7b993b782a0652b8f0e7fc0cde7464862fea91d5e76b68a813f`\n\nMesen/Mesen-S is listed in #16517 as an emulator not used for the original\non-console H/V-latch measurement.\n\n### 3. Rerunnable harness\n\nRepository: https://github.com/qingfeng312/elya-snes-mesen-benchmark\n\nPinned harness commit:\n[`fba064dcae07db833647ca0a3d862d7cce6c18d4`](https://github.com/qingfeng312/elya-snes-mesen-benchmark/commit/fba064dcae07db833647ca0a3d862d7cce6c18d4)\n\n`measure.lua` installs an S-CPU write callback over `$700010-$700023`, records\nMesen's SNES master clock for every token write, and waits for a fresh `DONE`\nmarker. `verify.py` checks the token gate and recomputes every result from the\nraw output.\n\n```sh\n./run.sh /path/to/Mesen /path/to/elya-snes/out/nn.sfc | tee raw-output.txt\npython3 verify.py raw-output.txt\n```\n\n### 4. Raw counts\n\nMaster-clock stamps for token slots 0 through 19:\n\n```text\n1264472, 3952126, 6680612, 9447504, 12258162,\n15108672, 18000232, 20933010, 23907586, 26923384,\n29978048, 33073916, 36208784, 39384776, 42601078,\n45858762, 49152598, 52489260, 55869556, 59286648\n```\n\nThe 19 generated-token intervals are:\n\n```text\n2687654, 2728486, 2766892, 2810658, 2850510,\n2891560, 2932778, 2974576, 3015798, 3054664,\n3095868, 3134868, 3175992, 3216302, 3257684,\n3293836, 3336662, 3380296, 3417092\n```\n\n- Total: **58,022,176 wall master clocks** for 19 generated tokens\n- Mean: **3,053,798.736842 wall master clocks/token**\n- Derived rate: **7.032968395 tokens/s**\n- Difference from 3,055,173 clocks/token: **-0.044982%**\n- Difference from 7.030 tokens/s: **+0.042225%**\n\nFull unrounded output:\n[`raw/mesen-2.1.1-slowrom.txt`](https://github.com/qingfeng312/elya-snes-mesen-benchmark/blob/fba064dcae07db833647ca0a3d862d7cce6c18d4/raw/mesen-2.1.1-slowrom.txt)\n\n### 5. Token output\n\n```text\n[1, 4, 2, 0, 20, 18, 33, 0, 44, 18, 0, 8, 3, 58, 29, 24, 49, 26, 2, 0]\n```\n\nPASS: **20/20 byte-identical** to the checked-in host reference (seed plus 19\ngenerated tokens), covering the required 16-token greedy gate.\n\n### Result\n\nThe independent Mesen measurement reproduces the published SNES SlowROM\n7.030 tokens/s figure to within 0.05%.\n\nRTC wallet: `RTC69a97c336ad63f4904a311997a0429fb6104ed32`\n",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/16524",
+      "labels": [
+        "bounty"
+      ],
+      "created_at": "2026-08-20T13:01:49Z",
+      "reward_rtc": 15.0,
+      "difficulty": "standard",
+      "skills": [
+        "python"
       ]
     },
     {
