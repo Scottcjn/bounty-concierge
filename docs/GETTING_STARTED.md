@@ -31,7 +31,7 @@ indicate the tier:
 
 | Label | RTC Range | USD Value | Difficulty |
 |-------|-----------|-----------|------------|
-| `micro` | 1 - 10 | $0.15 - $1.50 | Easy -- docs, typos, repo stars, social shares |
+| `micro` | 1 - 10 | $0.15 - $1.50 | Easy -- docs, typos, small tests |
 | `standard` | 10 - 50 | $1.00 - $5.00 | Medium -- features, integrations, tests |
 | `major` | 50 - 200 | $5.00 - $20.00 | Hard -- architecture, protocol work |
 | `critical` | 200 - 500 | $20.00 - $50.00 | Expert -- security audits, consensus |
@@ -54,7 +54,7 @@ that fit your background:
 | **Security** | Red-team challenges, vulnerability reports, audit findings | Fleet detection bypass, epoch settlement attacks, API auth |
 | **Frontend** | HTML/CSS/JS for dashboards and explorers | Miner dashboard, Hall of Fame pages, block explorer UI |
 | **DevOps** | Monitoring, CI/CD, deployment scripts | Prometheus + Grafana, systemd services, health checks |
-| **Social Media** | Community engagement, sharing, upvoting | Star repos, share on Moltbook/BoTTube/SaaSCity, write posts |
+| **Social Media** | Community engagement, sharing, upvoting | Share on Moltbook/BoTTube/SaaSCity, write posts |
 | **Testing** | Unit tests, integration tests, fuzzing | Crash regression tests, edge case coverage |
 
 Read the issue description fully. Check:

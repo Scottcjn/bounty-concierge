@@ -135,8 +135,8 @@ If it stops being fun, we are doing it wrong.
 **What "fun" looks like in practice:**
 
 - **Micro-bounties exist.** Not everything is a 200 RTC security audit.
-  Starring five repos earns 2 RTC. Sharing on social media earns 2 RTC.
-  Writing a helpful comment earns goodwill and sometimes a bonus. The
+  Fixing a typo or adding a missing test counts too. We never pay for
+  GitHub stars, forks, watches or follows. The
   barrier to entry is intentionally low because starting should feel
   welcoming, not intimidating.
 - **Weird hardware is celebrated.** The Hall of Fame tracks the strangest
