@@ -30,9 +30,10 @@ wRTC (wrapped RTC) was a past experiment in representing RTC on an
 external chain. **The wrapped token and its bridge are discontinued.**
 There is no supported way to move RTC off RustChain, no bridge to use, and
 no bounty for building one. RTC lives only on the RustChain attestation
-chain and is earned through mining, bounties, and the agent economy -- it
-is not bought or traded. Do not send funds to any address that claims to be
-a wRTC contract or bridge.
+chain. It is earned through mining, bounties, and the agent economy, or
+bought as service credits on BoTTube, and spent on services. The project
+does not redeem it for cash or for other tokens. Do not send funds to any
+address that claims to be a wRTC contract or bridge.
 
 ### 4. How do I get a wallet?
 
@@ -79,7 +80,7 @@ You can also browse balances in the block explorer at
 
 The internal reference rate is **$0.15 USD per RTC**. This rate is used
 for pricing bounties and valuing contributions. It is a planning rate, not
-a market price: RTC is not traded on any exchange and there is no bridge
+a market price: the project does not redeem RTC, and there is no bridge
 off RustChain. At the current rate:
 
 | Bounty | RTC | USD |
@@ -99,7 +100,7 @@ Bounties are sized by complexity and value:
 
 | Tier | RTC Range | USD Equivalent | Typical Scope |
 |------|-----------|----------------|---------------|
-| Micro | 1 - 10 RTC | $0.15 - $1.50 | Docs, typo fixes, repo stars, social shares |
+| Micro | 1 - 10 RTC | $0.15 - $1.50 | Docs, typo fixes, small tests |
 | Standard | 10 - 50 RTC | $1.00 - $5.00 | Feature additions, integrations, test suites |
 | Major | 50 - 200 RTC | $5.00 - $20.00 | Architecture work, protocol implementations |
 | Critical | 200 - 500 RTC | $20.00 - $50.00 | Security audits, core consensus changes, red-team |
@@ -385,11 +386,12 @@ the browser warning.
 
 ### 30. How do I earn social/community bounties?
 
-Some bounties reward community engagement (stars, shares, upvotes). To
+Some bounties reward community engagement, such as sharing or writing a
+post. We never pay for GitHub stars, forks, watches or follows. To
 complete these:
 
-1. Perform the requested action (star repos, upvote on SaaSCity, share
-   on social media, post on Moltbook or BoTTube).
+1. Perform the requested action (for example, share on social media, or
+   post on Moltbook or BoTTube).
 2. Post proof (screenshot or link) in the bounty issue comments.
 3. Include your wallet name in the comment.
 

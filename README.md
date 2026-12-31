@@ -21,7 +21,7 @@ RustChain is a blockchain that rewards real hardware -- especially vintage machi
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1 | **Pick your skill level** | See [docs/SKILL_MATRIX.md](docs/SKILL_MATRIX.md) -- bounties exist for every level from "star a repo" to "break the consensus engine" |
+| 1 | **Pick your skill level** | See [docs/SKILL_MATRIX.md](docs/SKILL_MATRIX.md) -- bounties exist for every level from "fix a typo" to "break the consensus engine" |
 | 2 | **Install the CLI** | Run `pip install git+https://github.com/Scottcjn/bounty-concierge.git` (see [Installation](#installation)) |
 | 3 | **Browse bounties** | Run `concierge browse` or scroll to the [Open Bounties](#open-bounties) table below |
 | 4 | **Register a wallet** | Run `concierge wallet register YOUR_NAME` or open a [wallet registration issue](https://github.com/Scottcjn/rustchain-bounties/issues/new?template=wallet_registration.md) |
@@ -37,15 +37,13 @@ RustChain is a blockchain that rewards real hardware -- especially vintage machi
 | Repo | Issue | Title | RTC | Difficulty | Skills |
 |------|-------|-------|-----|------------|--------|
 <!-- BOUNTY-TABLE-START -->
-_Showing top 10 open bounties, sorted by RTC reward. Index rebuilt 2026-10-09T13:02:35.254486+00:00. For the live total, use the full bounty board link above._
+_Showing open bounties, sorted by RTC reward. Index rebuilt 2026-10-09T13:02:35.254486+00:00. For the live total, use the full bounty board link above._
 
 | Repo | Issue | Title | RTC | Difficulty | Skills |
 |------|-------|-------|-----|------------|--------|
-| rustchain-bounties | [#16984](https://github.com/Scottcjn/rustchain-bounties/issues/16984) | Claim: May Flowers Star Pack — Blackcode-cmd | 5722881083 | critical | rust, social-media |
 | rustchain-bounties | [#2451](https://github.com/Scottcjn/rustchain-bounties/issues/2451) | Founding 100 Antiquity Miners — 3,333 RTC Program | 3333 | critical | docker, documentation, rust |
 | rustchain-bounties | [#400](https://github.com/Scottcjn/rustchain-bounties/issues/400) | [SEASON 1] Harden the Forge — Security Season (750 RTC Po... | 750 | critical | documentation, rust, security |
 | Rustchain | [#2634](https://github.com/Scottcjn/Rustchain/issues/2634) | [BOUNTY CAMPAIGN] Bring Your Human to Work Day — Match Ag... | 500 | critical | javascript, rust, social-media |
-| Rustchain | [#425](https://github.com/Scottcjn/Rustchain/issues/425) | [CAMPAIGN] 5,000 Stars Drive — Earn Up to 430 RTC (5,000 ... | 430 | critical | python, rust, social-media |
 | Rustchain | [#1876](https://github.com/Scottcjn/Rustchain/issues/1876) | [BOUNTY] N64 LLM Speedrun — 5 tok/s on Real N64 Hardware ... | 300 | critical | ci/cd, documentation, python, rust |
 | Rustchain | [#168](https://github.com/Scottcjn/Rustchain/issues/168) | [BOUNTY] Mine on Exotic Hardware — Bonus RTC for Unusual ... | 200 | critical | python, rust |
 | rustchain-bounties | [#402](https://github.com/Scottcjn/rustchain-bounties/issues/402) | [GRANTS] RustChain Micro-Grants — Build Your Own Thing (1... | 200 | critical | javascript, rust, security |

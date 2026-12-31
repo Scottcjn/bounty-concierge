@@ -7,7 +7,7 @@ Subcommands:
     wallet   -- Register a wallet or check balance
     status   -- Check pending payouts for a wallet
     mine     -- PoW dual-mining helpers (Warthog/Janushash)
-    engage   -- Cross-platform engagement (star repos, Dev.to stats)
+    engage   -- Cross-platform engagement (Dev.to stats, SaaSCity)
     announce -- Preview or post bounty announcements
     claim    -- Show claim instructions for a specific bounty
     version  -- Print version string
@@ -50,13 +50,11 @@ from concierge.discord_bridge import (
 # Optional modules -- degrade gracefully if missing or broken.
 try:
     from concierge.engagement import (
-        star_all_ecosystem_repos,
         check_devto_articles,
         saascity_upvote,
         SaaSCityError,
     )
 except ImportError:
-    star_all_ecosystem_repos = None
     check_devto_articles = None
     saascity_upvote = None
     SaaSCityError = None
@@ -524,37 +522,7 @@ def _cmd_status(args):
 
 def _cmd_engage(args):
     """Handle the 'engage' subcommand."""
-    if args.star_repos:
-        if star_all_ecosystem_repos is None:
-            print(
-                "Error: engagement module is not available.",
-                file=sys.stderr,
-            )
-            sys.exit(1)
-
-        if args.dry_run:
-            print("[dry-run] Would star the following repos:")
-            for repo in config.REPOS:
-                print(f"  {repo}")
-            return
-
-        token = config.GITHUB_TOKEN
-        if not token:
-            print(
-                "Error: GITHUB_TOKEN environment variable is required to star repos.",
-                file=sys.stderr,
-            )
-            sys.exit(1)
-
-        results = star_all_ecosystem_repos(token)
-        if args.json:
-            _print_json(results)
-        else:
-            for repo, ok in results.items():
-                status = "starred" if ok else "FAILED"
-                print(f"  {repo}: {status}")
-
-    elif args.devto:
+    if args.devto:
         if check_devto_articles is None:
             print(
                 "Error: engagement module is not available.",
@@ -625,7 +593,7 @@ def _cmd_engage(args):
 
     else:
         print(
-            "Specify an engagement action: --star-repos, --devto, or --saascity",
+            "Specify an engagement action: --devto or --saascity",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -974,8 +942,6 @@ def _build_parser():
     # --- engage ---
     p_engage = sub.add_parser("engage", help="Cross-platform engagement actions")
     _add_common_flags(p_engage)
-    p_engage.add_argument("--star-repos", action="store_true", default=False,
-                          help="Star all RustChain ecosystem repos on GitHub")
     p_engage.add_argument("--devto", action="store_true", default=False,
                           help="Check Dev.to article stats")
     p_engage.add_argument("--saascity", action="store_true", default=False,
